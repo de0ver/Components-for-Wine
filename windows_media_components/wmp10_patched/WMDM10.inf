@@ -1,0 +1,307 @@
+[Version]
+signature = "$Windows NT$"
+Class = %ExceptionClassDesc%
+ClassGUID = {F5776D81-AE53-4935-8E84-B0B283D8BCEF}
+Provider = %Msft%
+CatalogFile = wmdm10.cat
+ComponentId = {30c7234b-6482-4a55-a11d-ecd9030313f2} ; GUID assigned to wmdm core
+DriverVer= 01/28/2005,10.0.0.3802 
+ 
+[DefaultInstall]
+RequiredEngine		= Setupapi
+CopyFiles 		= WMDM.copy
+Registerdlls    	= regwmp.dlls
+AddReg			= reg.devices,reg.wmdm.autoplay
+CopyINF                 = inf.copy
+DelReg                  = DelReg.Uninst
+
+[DefaultUninstall]
+RequiredEngine		= Setupapi
+DelFiles 		= WMDM.uninst,inf.copy
+UnRegisterdlls    	= regwmp.dlls
+DelReg			= reg.devices,reg.wmdm.autoplay
+Registerdlls    	= regwmp.dlls
+
+[DestinationDirs]
+WMDM.copy=11
+WMDM.uninst=11
+inf.copy=17
+
+[RegSection]
+Registerdlls   = regwmp.dlls
+
+[SourceDisksNames]
+3898= %SourceFileDesc%,,0
+
+[SourceDisksFiles]
+MsPMSNSv.dll=3898
+MsPMSP.dll=3898
+MSSCP.dll=3898
+MSWMDM.dll=3898
+WMDMLOG.dll=3898
+WMDMPS.dll=3898
+cewmdm.dll=3898
+wmdm%PROD_VER%.inf=3898
+
+[WMDM.copy]
+MSWMDM.dll,,,97
+MSSCP.dll,,,97
+MsPMSP.dll,,,97
+WMDMPS.dll,,,97
+WMDMLOG.dll,,,97
+cewmdm.dll,,,97
+MsPMSNSv.dll,,,97
+
+[WMDM.uninst]
+MSWMDM.dll,,,1
+MSSCP.dll,,,1
+MsPMSP.dll,,,1
+WMDMPS.dll,,,1
+WMDMLOG.dll,,,1
+cewmdm.dll,,,1
+MsPMSNSv.dll,,,1
+
+[inf.copy]
+wmdm%PROD_VER%.inf
+
+
+[regwmp.dlls]
+11,,MSWMDM.dll,1
+11,,MSSCP.dll,1
+11,,MsPMSP.dll,1
+11,,WMDMPS.dll,1
+11,,WMDMLOG.dll,1
+11,,cewmdm.dll,1
+11,,MsPMSNSv.dll,1
+
+[DelReg.Uninst]
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\playback_wmdm\Uninstall"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\MSWMDMHandler","InitCmdLine"
+
+[reg.devices]
+HKLM,"Software\Microsoft\Windows Media Device Manager\Plugins\SP\MSPMSP\KBDeviceList","SanDiskIM",, "SanDisk ;ImageMate III   ;2.3"
+HKLM,"Software\Microsoft\Windows Media Device Manager\Plugins\SP\MSPMSP\KBDeviceList","SanDiskIMb",, "E-USB Fl;ash             ;    "
+HKLM,"Software\Microsoft\Windows Media Device Manager\Plugins\SP\MSPMSP\KBDeviceList","Lexmark",, "Parallel; Flash Unit;"
+
+[reg.wmdm.autoplay]
+
+; Windows Media Player AppID
+HKCR,"CLSID\{91778246-9BE4-4713-A651-E833B853CC30}","AppID",,"{B8C54A54-355E-11D3-83EB-00A0C92A2F2D}"
+
+; Required to be invoked from a service process.
+HKCR,"AppID\{B8C54A54-355E-11D3-83EB-00A0C92A2F2D}","RunAs",,"Interactive User"
+
+; Required to be able to register in the Running Object Table with the ROTFLAGS_ALLOWANYCLIENT flag
+HKCR,"AppID\wmplayer.exe","AppID",,"{B8C54A54-355E-11D3-83EB-00A0C92A2F2D}"
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Rio One
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5081","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5081","Label",,"Rio One Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5081","DeviceHandlers",,"RioOneHandler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\RioOneHandler\EventHandlers\DeviceArrival","RioOneArrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\RioOneArrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Rio 600
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5001","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5001","Label",,"Rio 600 Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5001","DeviceHandlers",,"Rio600Handler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\Rio600Handler\EventHandlers\DeviceArrival","Rio600Arrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\Rio600Arrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Rio 800
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5002","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5002","Label",,"Rio 800 Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5002","DeviceHandlers",,"Rio800Handler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\Rio800Handler\EventHandlers\DeviceArrival","Rio800Arrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\Rio800Arrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Nike psaplay
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5003","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5003","Label",,"Nike psaplay Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_045A&PID_5003","DeviceHandlers",,"NikepsaplayHandler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\NikepsaplayHandler\EventHandlers\DeviceArrival","NikepsaplayArrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\NikepsaplayArrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Compaq PA-1/2
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_049F&PID_0018","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_049F&PID_0018","Label",,"Compaq PA Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_049F&PID_0018","DeviceHandlers",,"CompaqPA1Handler"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_049F&PID_0018","AutoplayOnSpecialInterface",,"{A5DCBF10-6530-11D2-901F-00C04FB951ED}"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\CompaqPA1Handler\EventHandlers\DeviceArrival","CompaqPA1Arrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\CompaqPA1Arrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Digisette Duo-64
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_05B4&PID_6002","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_05B4&PID_6002","Label",,"Digisette Duo-64 Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_05B4&PID_6002","DeviceHandlers",,"DigisetteDuo64Handler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\DigisetteDuo64Handler\EventHandlers\DeviceArrival","DigisetteDuo64Arrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\DigisetteDuo64Arrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Creative Nomad II
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_041E&PID_1002","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_041E&PID_1002","Label",,"Creative Nomad II Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_041E&PID_1002","DeviceHandlers",,"CreativeNomadIIHandler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\CreativeNomadIIHandler\EventHandlers\DeviceArrival","CreativeNomadIIArrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\CreativeNomadIIArrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Creative Nomad IIc
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_041E&PID_1002","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_041E&PID_1002","Label",,"Creative Nomad IIc Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_041E&PID_1002","DeviceHandlers",,"CreativeNomadIIcHandler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\CreativeNomadIIcHandler\EventHandlers\DeviceArrival","CreativeNomadIIcArrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\CreativeNomadIIcArrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Creative Nomad II MG
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_041E&PID_4004","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_041E&PID_4004","Label",,"Creative Nomad II MG Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_041E&PID_4004","DeviceHandlers",,"CreativeNomadIIMGHandler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\CreativeNomadIIMGHandler\EventHandlers\DeviceArrival","CreativeNomadIIMGArrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\CreativeNomadIIMGArrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Creative Nomad Jukebox
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_0471&PID_0222","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_0471&PID_0222","Label",,"Creative Nomad Jukebox Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_0471&PID_0222","DeviceHandlers",,"CreativeNomadJukeboxHandler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\CreativeNomadJukeboxHandler\EventHandlers\DeviceArrival","CreativeNomadJukeboxArrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\CreativeNomadJukeboxArrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Intel Pocket Concert
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_8086&PID_1101","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_8086&PID_1101","Label",,"Intel Pocket Concert Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_8086&PID_1101","DeviceHandlers",,"IntelPocketConcertHandler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\IntelPocketConcertHandler\EventHandlers\DeviceArrival","IntelPocketConcertArrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\IntelPocketConcertArrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Intel 3000
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_8086&PID_0100","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_8086&PID_0100","Label",,"Intel 3000 Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_8086&PID_0100","DeviceHandlers",,"Intel3000Handler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\Intel3000Handler\EventHandlers\DeviceArrival","Intel3000Arrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\Intel3000Arrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Iomega HipZip
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_059B&PID_006D","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_059B&PID_006D","Label",,"Iomega HipZip Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_059B&PID_006D","DeviceHandlers",,"IomegaHipZipHandler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\IomegaHipZipHandler\EventHandlers\DeviceArrival","IomegaHipZipArrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\IomegaHipZipArrival","MSWMDMHandler",,""
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\IomegaHipZipArrival","MSOpenFolder",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; Rave mp2300
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_059B&PID_0061","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_059B&PID_0061","Label",,"Rave mp2300 Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_059B&PID_0061","DeviceHandlers",,"Ravemp2300Handler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\Ravemp2300Handler\EventHandlers\DeviceArrival","Ravemp2300Arrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\Ravemp2300Arrival","MSWMDMHandler",,""
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+; D-Link DMP-110
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_090A&PID_1042","DeviceGroup",,"PortableAudioPlayer"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_090A&PID_1042","Label",,"D-Link DMP-110 Player"
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\PerHwIdStorage\USB#VID_090A&PID_1042","DeviceHandlers",,"DLinkDMP110Handler"
+;
+;   DeviceHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\DeviceHandlers\DLinkDMP110Handler\EventHandlers\DeviceArrival","DLinkDMP110Arrival",,""
+;
+;   EventHandler
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\DLinkDMP110Arrival","MSWMDMHandler",,""
+
+
+
+
+
+[Strings]
+ExceptionClassDesc = "Windows Media Files" 
+SourceFileDesc     = "Windows Media Files"
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+Msft               = "Microsoft"
+STR_TRANSFER       = "Synchronize media files to this device"
+
+PROD_VER=10 

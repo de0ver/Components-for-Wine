@@ -1,0 +1,26 @@
+[Version]
+Signature="$Chicago$"
+
+[DefaultInstall] 
+CopyFiles   =IExpressCopy.System
+
+[SourceDisksNames]
+834 = "IExpress install",,0
+
+[DestinationDirs]
+IExpressCopy.System =11
+DefaultDestinationDir=11
+
+[SourceDisksFiles]
+advpack.dll=834
+w95inf16.dll=834
+w95inf32.dll=834
+
+[IExpressCopy.System] 
+advpack.dll,,,96
+w95inf16.dll,,,96
+w95inf32.dll,,,96
+
+[CopyNone]
+
+[Strings]

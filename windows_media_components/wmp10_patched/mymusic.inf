@@ -1,0 +1,189 @@
+
+
+
+
+
+
+
+
+
+
+
+
+[Version]
+Signature="$Chicago$"
+AdvancedINF=2.5, "You need a newer version of Advpack.dll."
+
+[DefaultInstall] 
+
+
+
+
+
+CopyFiles   =Copy.Playlists
+
+
+AddReg=SetRegKeys
+
+CustomDestination=WMP.Destination 
+RequiredEngine=setupapi
+
+[DefaultInstall.NT]
+CustomDestination=WMP.Destination
+CopyFiles   =Copy.Playlists, Copy.SyncPlaylists
+AddReg=SetRegKeys
+
+[DefaultInstall.NT5.2]
+CustomDestination=WMP.Destination
+CopyFiles   =Copy.Playlists
+AddReg=SetRegKeys
+RunPostSetupCommands=Run.Migrate
+
+[WMP.Destination]
+49000,49001,49002=ProgramFilesDir,5
+49300,49301,49302=WMPDirectory,5
+49400,49401,49402=Win9xDocsDir,5
+49500,49501,49502=DocsDir,5
+49600,49601,49602=CommonMusicDir,5
+49650,49651,49652=MyPlaylistsDirectory,5
+49750,49751,49752=MySyncPlaylistsDirectory,5
+
+
+[DestinationDirs]
+
+
+
+Copy.Playlists=49650
+Copy.SyncPlaylists=49750
+
+[ProgramFilesDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion","ProgramFilesDir","","%24%\%PROGRAMFILES%"
+
+[Win9xDocsDir]
+HKCU,"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Personal","","%24%\%MYDOCSDIR%"
+
+[DocsDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Documents","","%49401%"
+
+[CommonMusicDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","CommonMusic","","%49500%\%MYMUSICSTR%"
+
+
+[MyPlaylistsDirectory]
+,,,,"%49600%\Sample Playlists"
+
+[MySyncPlaylistsDirectory]
+,,,,"%49600%\Sync Playlists"
+
+
+[WMPDirectory]
+HKLM,"Software\Microsoft\MediaPlayer","Installation DirectoryLFN","","%16422%\Windows Media Player"
+
+[Run.Migrate]
+
+
+
+
+
+
+
+
+
+
+
+
+[SetRegKeys]
+
+
+
+
+HKLM,"%KEY_WMP%\Preferences", "MyPlayLists",,"%49650%"
+HKLM,"%KEY_WMP%\Preferences", "MySyncPlayLists",,"%49750%"
+
+
+
+HKLM,"%KEY_WMP%\Preferences", "FirstTime",0x00010001,1
+
+HKLM,"%KEY_WMP%\Setup", "PlaylistsVersion",,"0.0.0.6"
+
+
+[SourceDisksNames]
+4669 = "Windows Media Playlist Install",,0
+
+[SourceDisksFiles]
+mymusic.inf=4669
+
+
+
+[Copy.Playlists]
+%Plylst1.wpl%,Plylst1.wpl 
+%Plylst10.wpl%,Plylst10.wpl 
+%Plylst11.wpl%,Plylst11.wpl 
+%Plylst12.wpl%,Plylst12.wpl 
+%Plylst13.wpl%,Plylst13.wpl 
+%Plylst14.wpl%,Plylst14.wpl 
+%Plylst15.wpl%,Plylst15.wpl 
+%Plylst2.wpl%,Plylst2.wpl 
+%Plylst3.wpl%,Plylst3.wpl 
+%Plylst4.wpl%,Plylst4.wpl 
+%Plylst5.wpl%,Plylst5.wpl 
+%Plylst6.wpl%,Plylst6.wpl 
+%Plylst7.wpl%,Plylst7.wpl 
+%Plylst8.wpl%,Plylst8.wpl 
+%Plylst9.wpl%,Plylst9.wpl 
+[Copy.SyncPlaylists] 
+%syncpl01.wpl%,syncpl01.wpl 
+%syncpl02.wpl%,syncpl02.wpl 
+%syncpl03.wpl%,syncpl03.wpl 
+%syncpl04.wpl%,syncpl04.wpl 
+%syncpl05.wpl%,syncpl05.wpl 
+%syncpl06.wpl%,syncpl06.wpl 
+%syncpl07.wpl%,syncpl07.wpl 
+%syncpl08.wpl%,syncpl08.wpl 
+%syncpl09.wpl%,syncpl09.wpl 
+%syncpl10.wpl%,syncpl10.wpl 
+%syncpl11.wpl%,syncpl11.wpl 
+%syncpl12.wpl%,syncpl12.wpl 
+
+[Strings]
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+MP2_FOLDER = "Windows Media Player"
+
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+LANGUAGE="EN"
+
+
+
+MYMUSICSTR = "My Music"
+PROGRAMFILES = "Program Files"
+MYDOCSDIR="My Documents"
+
+PLYLST1.wpl="Favorites -- 4 and 5 star rated.wpl"
+PLYLST2.wpl="Favorites -- Have not heard recently.wpl"
+PLYLST3.wpl="Favorites -- Listen to late at night.wpl"
+PLYLST4.wpl="Favorites -- One Audio CD worth.wpl"
+PLYLST5.wpl="Favorites -- Listen to on Weekends.wpl"
+PLYLST6.wpl="Favorites -- Listen to on Weekdays.wpl"
+PLYLST7.wpl="Fresh tracks -- yet to be played.wpl"
+PLYLST8.wpl="Fresh tracks -- yet to be rated.wpl"
+PLYLST9.wpl="Fresh tracks.wpl"
+PLYLST10.wpl="High bitrate media in my library.wpl"
+PLYLST11.wpl="Low bitrate media in my library.wpl"
+PLYLST12.wpl="Favorites -- One Data CD-R worth.wpl"
+PLYLST13.wpl="Music tracks I have not rated.wpl"
+PLYLST14.wpl="Music tracks I dislike.wpl"
+PLYLST15.wpl="Music tracks with content protection.wpl"
+syncpl01.wpl="01_Music_auto_rated_at_5_stars.wpl"
+syncpl10.wpl="10_All_Music.wpl"
+syncpl11.wpl="11_All_Pictures.wpl"
+syncpl12.wpl="12_All_Video.wpl"
+syncpl02.wpl="02_Music_added_in_the_last_month.wpl"
+syncpl03.wpl="03_Music_rated_at_4_or_5_stars.wpl"
+syncpl04.wpl="04_Music_played_in_the_last_month.wpl"
+syncpl05.wpl="05_Pictures_taken_in_the_last_month.wpl"
+syncpl06.wpl="06_Pictures_rated_4_or_5_stars.wpl"
+syncpl07.wpl="07_TV_recorded_in_the_last_week.wpl"
+syncpl08.wpl="08_Video_rated_at_4_or_5_stars.wpl"
+syncpl09.wpl="09_Music_played_the_most.wpl"

@@ -1,0 +1,60 @@
+[Version]
+signature = "$Windows NT$"
+Class = %ExceptionClassDesc%
+ClassGUID = {F5776D81-AE53-4935-8E84-B0B283D8BCEF}
+Provider = %Msft%
+CatalogFile = mppre10.cat
+ComponentId = {077acec7-979c-40ab-9835-435ba1511e0d} ; GUID assigned to MP core comp
+DriverVer= 01/28/2005,10.0.0.3802 
+ 
+[DefaultInstall]
+DelFiles          = Del.OldCodecs
+UnRegisterdlls    = WM8.UnReg
+RunPreSetupCommands = PreSetupCommandsSection
+
+[DefaultUninstall]
+CopyFiles          = Del.OldCodecs
+Registerdlls    = WM8.UnReg
+
+[DestinationDirs]
+V9Copy.Del.XP = 16422,%MP2_FOLDER%
+Del.OldCodecs=11
+V9Copy.RmvLegacySys = 11
+
+[WM8.UnReg]
+11,,wmv8dmod.dll,1
+11,,wmv9dmod.dll,1
+11,,wma9dmod.dll,1
+11,,wms9dmod.dll,1
+11,,wmadmoe.dll,1
+11,,wmadmod.dll,1
+11,,wmvdmod.dll,1
+11,,wmsdmod.dll,1
+11,,wmsdmoe2.dll,1
+11,,wmvdmoe2.dll,1
+11,,wmspdmoe.dll,1
+11,,wmspdmod.dll,1
+
+[Del.OldCodecs]
+wmv9dmod.dll
+wma9dmod.dll
+wms9dmod.dll
+
+
+[Strings]
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+KEY_WIN_CURVER="Software\Microsoft\Windows\CurrentVersion"
+Msft               = "Microsoft"
+ExceptionClassDesc = "Windows Media Files" 
+SourceFileDesc     = "Windows Media Files"
+
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+
+MP2_FOLDER = "Windows Media Player"
+
+PROGRAMFILES = "Program Files"
+
+
+[PreSetupCommandsSection]

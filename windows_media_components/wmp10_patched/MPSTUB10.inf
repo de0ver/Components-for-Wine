@@ -1,0 +1,57 @@
+[Version]
+signature = "$Windows NT$"
+Class = %ExceptionClassDesc%
+ClassGUID = {F5776D81-AE53-4935-8E84-B0B283D8BCEF}
+Provider = %Msft%
+CatalogFile = mpstub10.cat
+ComponentId = {60204bb3-7078-4f70-8f69-68297621941c} ; GUID assigned to MP Core Stubs comp
+DriverVer= 01/28/2005,10.0.0.3802 
+ 
+[DefaultInstall]
+RequiredEngine = Setupapi
+CopyFiles      = wm.copy
+CopyINF        = inf.copy
+
+[DefaultUninstall]
+RequiredEngine = Setupapi
+DelFiles      = wm.uninst,inf.copy
+Registerdlls   = regwmp.dlls
+
+[DestinationDirs]
+DefaultDestDir=11
+wm.copy=11
+wm.uninst=11
+inf.copy=17
+
+[SourceDisksNames]
+9238 = %SourceFileDesc%,,0
+
+[SourceDisksFiles]
+wmpcore.dll = 9238
+wmpui.dll = 9238
+MPSTUB%PROD_VER%.inf = 9238
+
+[wm.copy]
+wmpcore.dll,,,97
+wmpui.dll,,,97
+
+[wm.uninst]
+wmpcore.dll,,,1
+wmpui.dll,,,1
+
+[regwmp.dlls]
+11,,wmpui.dll,1
+11,,wmpcore.dll,1
+
+[inf.copy]
+MPSTUB%PROD_VER%.inf
+
+[Strings]
+ExceptionClassDesc = "Windows Media Files" 
+SourceFileDesc     = "Windows Media Files"
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+Msft               = "Microsoft"
+
+PROD_VER=10 

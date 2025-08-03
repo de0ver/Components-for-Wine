@@ -1,0 +1,43 @@
+[Version]
+Signature="$Chicago$"
+AdvancedINF=2.5, "You need a newer version of Advpack.dll."
+
+[DefaultInstall]
+RequiredEngine = Setupapi
+CopyFiles      = wm.player.copy, inf.copy
+
+[Uninstall]
+RequiredEngine = Setupapi
+DelFiles      = wm.player.uninst,inf.copy
+
+[DestinationDirs]
+DefaultDestDir=11
+wm.player.copy=16422,%MP2_FOLDER%
+inf.copy=17
+wm.player.uninst=16422,%MP2_FOLDER%
+
+[SourceDisksNames]
+8233= %SourceFileDesc%,,0
+
+[SourceDisksFiles]
+wmsetsdk.exe = 8233
+msoobci.dll = 8233 
+wmsetsdk.inf = 8233
+
+[wm.player.copy]
+wmsetsdk.exe,,,97
+msoobci.dll,,,97
+
+[wm.player.uninst]
+wmsetsdk.exe,,,1
+
+
+[inf.copy]
+wmsetsdk.inf
+
+[Strings]
+Msft               = "Microsoft"
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+MP2_FOLDER 	   = "Windows Media Player"

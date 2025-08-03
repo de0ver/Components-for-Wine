@@ -1,0 +1,490 @@
+ 
+<updatedb baseURL="http://autoupdate.smdisp.net/update/" 
+
+    Version="10.00.00.3802"
+OS="4.10.1998-" 
+rev="0" 
+InstallName="Windows Media Player 9 Series"
+> 
+<Component 
+    Type = "DRM" 
+    Subtype = "client" 
+    Name = "DRM10" 
+    DisplayName = "Windows Media Rights Management" 
+    Description = "Use Microsoft Windows Media Rights Manager to protect and playback your licensed digital media (such as songs and videos)." 
+    Lang="ENU"   
+    OS="5.1.2600"  
+    InstOrder = "30" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "DRM10.inf" 
+    sourceURL = "DRM.cab" 
+    Uninstall = "no" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\drmv2clt.dll" 
+    ComponentName = "DRM" 
+
+    Version="10.0.0.3802"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\drmclien.dll" 
+    ComponentName = "DRM" 
+
+    Version="10.0.0.3802"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\drmstor.dll" 
+    ComponentName = "DRM" 
+
+    Version="10.0.0.3802"
+></Dependency 
+><Dependency 
+    Type = "Registry" 
+    Reason = "CriticalTo" 
+    Typedata = "HKLM,Software\Microsoft\Multimedia\Components\DRM\References" 
+    ComponentName = "External applications" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "WMP" 
+    Name = "WMP10" 
+    DisplayName = "Windows Media Player" 
+    Description = "Use Microsoft Windows Media Player to stream audio or video files, whether they are stored locally or accessed by modem or network." 
+    Lang="ENU"   
+    OS="5.1.2600"  
+    InstOrder = "75" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "WMP10.inf" 
+    sourceURL = "WMP.cab" 
+    Uninstall = "yes" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmp.dll" 
+    ComponentName = "WMP" 
+
+    Version="10.0.0.3802"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmploc.dll" 
+    ComponentName = "WMP" 
+
+    Version="10.0.0.3802"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%17%\unregmp2.exe" 
+
+    Version="10.0.0.3802"
+    ComponentName = "WMP" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\wmplayer.exe" 
+    ComponentName = "WMP" 
+
+    Version="10.0.0.3802"
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "client" 
+    Name = "codecs10" 
+    DisplayName = "Windows Media Format Runtime" 
+    Description = "Windows Media Format Runtime provides efficient playback of Windows Media files." 
+    Lang="ENU"   
+    OS="5.1.2600"  
+    InstOrder = "35" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "codecs10.inf" 
+    sourceURL = "codecs.cab" 
+    Uninstall = "no" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmsdmod.dll" 
+    ComponentName = "codecs" 
+
+    Version="10.0.0.3802"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmspdmod.dll" 
+
+    Version="10.0.0.3802"
+    ComponentName = "codecs" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmadmod.dll" 
+
+    Version="10.0.0.3802"
+    ComponentName = "codecs" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "client" 
+    Name = "wmfsdk10" 
+    DisplayName = "Windows Media Format Runtime" 
+    Description = "Windows Media Format Runtime provides efficient playback of Windows Media files." 
+    Lang="ENU"   
+    OS="5.1.2600"  
+    InstOrder = "40" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "WMFSDK10.inf" 
+    sourceURL = "wmfsdk.cab" 
+    Uninstall = "no" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\laprxy.dll" 
+    ComponentName = "wmfsdk" 
+
+    Version="10.0.0.3802"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmadmoe.dll" 
+
+    Version="10.0.0.3802"
+    ComponentName = "wmfsdk" 
+></Dependency 
+><Dependency 
+    Type = "Registry" 
+    Reason = "Definition" 
+    Typedata = "R::HKCR,CLSID\{70f598e9-f4ab-495a-99e2-a7c4d3d89abf}\InProcServer32" 
+
+    Version="10.0.0.3802"
+    ComponentName = "wmfsdk" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmspdmoe.dll" 
+
+    Version="10.0.0.3802"
+    ComponentName = "wmfsdk" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "WMP" 
+    Name = "MPPRE" 
+    DisplayName = "Windows Media Player" 
+    Description = "Use Microsoft Windows Media Player to stream audio or video files, whether they are stored locally or accessed by modem or network." 
+    Lang="ENU"   
+    OS_NT="5.1.2600"  
+    InstOrder = "05" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "MPPRE10.inf" 
+    Uninstall = "no" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmsdmod.dll" 
+    ComponentName = "MPPRE" 
+
+    Version="10.0.0.3802"
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "sdk" 
+    Name = "WMDMCORE10" 
+    DisplayName = "Windows Media Device Manager" 
+    Description="Use Microsoft Windows Media Device Manager to interface with portable devices and copy files to them." 
+    Lang="ENU"   
+    OS="5.1.2600" 
+    InstOrder = "45" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "WMDM10.inf" 
+    sourceURL = "WMDMCORE.cab" 
+    Uninstall = "no" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\mswmdm.dll" 
+
+    Version="10.0.3790.3802"
+    ComponentName = "WMDMCORE" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    OS = "Skip" 
+    OS_NT = "4.0-" 
+    Typedata = "%11%\mspmsnsv.dll" 
+
+    Version="10.0.3790.3802"
+    ComponentName = "WMDMCORE" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    OS = "Skip" 
+    OS_NT = "4.0-" 
+    Typedata = "%11%\cewmdm.dll" 
+
+    Version="10.0.3790.3802"
+    ComponentName = "WMDMCORE" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\msscp.dll" 
+
+    Version="10.0.0.3802"
+    ComponentName = "WMDMCORE" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "WMP" 
+    Name = "MPSTUBC10" 
+    DisplayName = "Windows Media Player" 
+    Description = "Use Microsoft Windows Media Player to stream audio or video files, whether they are stored locally or accessed by modem or network." 
+    Lang="ENU"   
+    OS="5.1.2600"  
+    InstOrder = "215" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "MPSTUB10.inf" 
+    sourceURL = "MPSTUBC.cab" 
+    Uninstall = "yes" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmpcore.dll" 
+    ComponentName = "MPSTUBC" 
+
+    Version="10.0.0.3802"
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "WMP" 
+    Name = "MPCD10" 
+    DisplayName = "Windows Media Player" 
+    Description = "Use Microsoft Windows Media Player to stream audio or video files, whether they are stored locally or accessed by modem or network." 
+    Lang="ENU"   
+    OS="5.1.2600"  
+    InstOrder = "210" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "MPCD10.inf" 
+    sourceURL = "MPCD.cab" 
+    Uninstall = "yes" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmpcd.dll" 
+    ComponentName = "MPCD" 
+
+    Version="10.0.0.3802"
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "sdk" 
+    Name = "WPD10" 
+    DisplayName = "Windows Portable Devices" 
+    Description="Windows Portable Devices provides support for connected Portable Media Player Devices." 
+    Lang="ENU"   
+    OS="5.1.2600" 
+    InstOrder = "50" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "WPD10.inf" 
+    sourceURL = "WPD.cab" 
+    Uninstall = "no" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wdfapi.dll" 
+
+    Version="5.2.3790.1230"
+    ComponentName = "WPD" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wpdconns.dll" 
+    ComponentName = "WPD" 
+
+    Version="5.2.3802.3802"
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "setup" 
+    Name = "WMSETUP10" 
+    DisplayName = "Windows Media Setup" 
+    Description = "Windows Media Setup provides AutoUpdate, install, and uninstall capabilities for Windows Media Player." 
+    Lang="ENU"   
+    OS="5.1.2600"  
+    InstOrder = "360" 
+    Priority = "Required"   
+><Package 
+    InstallType = "oobinf" 
+    InstallFile = "WMSET10.inf" 
+    sourceURL = "WMSETUP.cab" 
+    Uninstall = "yes" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\setup_wm.exe" 
+    ComponentName = "WMSETUP" 
+
+    Version="10.0.0.3802"
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "setup" 
+    Name = "wmsetsdk10" 
+    DisplayName = "Windows Media Setup" 
+    Description = "Windows Media Setup provides AutoUpdate, install, and uninstall capabilities for Windows Media Player." 
+    Lang="ENU"   
+    OS="5.1.2600"  
+    InstOrder = "365" 
+    Priority = "Required"   
+><Package 
+    InstallType = "advinf" 
+    InstallFile = "wmsetsdk.inf" 
+    sourceURL = "wmsetsdk.cab" 
+    Uninstall = "no" 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\wmsetsdk.exe" 
+    ComponentName = "wmsetsdk" 
+
+    Version="10.0.0.3802"
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "skins" 
+    Name = "skins" 
+    DisplayName = "Windows Media Player Skins" 
+    Description="Windows Media Player skins customize the appearance of Windows Media Player.  You can select from a variety of skins in different shapes, sizes, and styles." 
+    Lang="ENU"   
+    OS="4.10.2222-" 
+    InstOrder = "320" 
+    Priority = "Recommended"   
+><Package 
+    InstallType = "advinf" 
+    InstallFile = "skins.inf" 
+    sourceURL="skins.cab" 
+    Uninstall = "yes" 
+    InstalledSize="2792612"
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+Typedata = "%30800%\Skins\9SeriesDefault.wmz" 
+
+    Version="0.2005.1.27"
+    ComponentName = "defskin" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\Skins\Compact.wmz"  
+
+    Version="0.2005.1.27"
+    ComponentName = "defskin" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+Typedata = "%30800%\Skins\QuickSilver.wmz" 
+
+    Version="0.2005.1.27"
+    ComponentName = "defskin" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\Skins\Revert.wmz"  
+
+    Version="0.2005.1.27"
+    ComponentName = "defskin" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "Playlist" 
+    Name = "DefaultPlaylist" 
+    DisplayName = "Windows Media Default Playlist" 
+    Description="Windows Media Default Playlist" 
+    Lang="ENU"   
+    OS="4.10.2222-" 
+    InstOrder = "70" 
+><Package 
+    InstallType = "extinf" 
+    InstallFile = "mymusic.inf" 
+    sourceURL = "mymusic.cab" 
+    Uninstall = "yes" 
+    InstalledSize="4546"
+><Dependency 
+    Type = "Registry" 
+    Reason = "Definition" 
+    Typedata = "R::HKLM,Software\Microsoft\Mediaplayer\Setup,PlaylistsVersion" 
+    Version = "0.0.0.6" 
+    ComponentName = "MYMUSIC" 
+></Dependency 
+></Package 
+></Component 
+></updatedb  
+> 

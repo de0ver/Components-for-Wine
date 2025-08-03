@@ -1,0 +1,58 @@
+[Version]
+Signature="$Chicago$"
+AdvancedINF=2.5, "This setup requires IE 3.01 or greater to be installed."
+
+[DefaultInstall] 
+CustomDestination=WMP.Destination
+RequiredEngine=setupapi
+CopyFiles   =Copy.Setup
+AddReg=Add.Setup
+NamedEvents=WMCSetup_SysTray
+
+[DefaultInstall.NT]
+CatalogFile = setup_wm.cat
+CustomDestination=WMP.Destination
+CopyFiles   =Copy.Setup
+AddReg=Add.Setup
+NamedEvents=WMCSetup_SysTray
+
+[SourceDisksNames]
+4362 = "Setup install",,0
+
+[WMP.Destination]
+49000,49001,49002=ProgramFilesDir,5
+49300,49301,49302=WMPDirectory,5
+
+[ProgramFilesDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion","ProgramFilesDir","","%24%\%PROGRAMFILES%"
+
+
+[WMPDirectory]
+HKLM,"%KEY_WMP%","Installation DirectoryLFN","","%49001%\%MP2_FOLDER%"
+
+[DestinationDirs]
+Copy.Setup =49300
+
+[SourceDisksFiles]
+setup_wm.exe=4362
+pidgen.dll=4362
+
+[Copy.Setup] 
+setup_wm.exe,,,96
+pidgen.dll,,,96
+
+[Add.Setup]
+
+[CopyNone]
+
+[Strings]
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+MP2_FOLDER = "Windows Media Player"
+
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+LANGUAGE="EN"
+
+;//THIS INF ACTUALLY USES %PROGRAMFILES% - DO *NOT* DELETE THIS
+PROGRAMFILES = "Program Files"

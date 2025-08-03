@@ -1,0 +1,135 @@
+[Version]
+signature = "$Windows NT$"
+Class = %ExceptionClassDesc%
+ClassGUID = {F5776D81-AE53-4935-8E84-B0B283D8BCEF}
+Provider = %Msft%
+CatalogFile = codecs10.cat
+ComponentId = {a47b3654-48ee-48a5-b629-97d70175e58f} ; GUID assigned to wm codecs comp
+DriverVer= 01/28/2005,10.0.0.3802 
+ 
+[DefaultInstall]
+RequiredEngine = Setupapi
+CopyFiles      = wm.copy
+CopyINF        = inf.copy
+Registerdlls   = regwmp.dlls
+AddReg         = Reg.Codecs
+DelReg         = DelReg.Uninst
+RegisterOCXs   = regwmp.codecs
+
+[DefaultUninstall]
+RequiredEngine = Setupapi
+DelFiles       = wm.uninst,inf.copy
+UnRegisterdlls   = regwmp.dlls
+DelReg         = Reg.Codecs
+AddReg         = DelReg.Uninst
+Registerdlls   = regwmp.dlls
+
+[RegSection]
+Registerdlls   = regwmp.dlls
+
+[DestinationDirs]
+DefaultDestDir=11
+wm.copy=11
+wm.uninst=11
+inf.copy=17
+Del.OldCodecs=11
+
+[SourceDisksNames]
+4659 = %SourceFileDesc%,,0
+
+[SourceDisksFiles]
+wmadmod.dll=4659
+wmsdmod.dll=4659
+wmspdmod.dll=4659
+wmvdmod.dll=4659
+wmvadvd.dll=4659
+codecs.%PROD_VER%=4659
+
+[wm.copy]
+wmadmod.dll,,,97
+wmsdmod.dll,,,97
+wmspdmod.dll,,,97
+wmvdmod.dll,,,97
+wmvadvd.dll,,,97
+
+[wm.uninst]
+wmadmod.dll,,,1
+wmsdmod.dll,,,1
+wmspdmod.dll,,,1
+wmvdmod.dll,,,1
+wmvadvd.dll,,,1
+
+[inf.copy]
+codecs%PROD_VER%.inf
+
+[regwmp.dlls]
+11,,wmadmod.dll,1
+11,,wmsdmod.dll,1
+11,,wmspdmod.dll,1
+11,,wmvdmod.dll,1
+11,,wmvadvd.dll,1
+
+[regwmp.codecs]
+%11%\wmadmod.dll
+%11%\wmsdmod.dll
+%11%\wmspdmod.dll
+%11%\wmvdmod.dll
+%11%\wmvadvd.dll
+
+[DelReg.Uninst]
+HKCR,"windows media\WMSDK\AudioDecode\10" 
+HKCR, Windows Media\WMSDK\AudioDecode\352
+HKCR, Windows Media\WMSDK\AudioDecode\353
+HKCR,"windows media\WMSDK\AudioDecode\354" 
+HKCR,"windows media\WMSDK\AudioDecode\355" 
+
+HKCR, Windows Media\WMSDK\VideoDecode\MSS1
+HKCR,"windows media\WMSDK\VideoDecode\MSS2" 
+HKCR,"windows media\WMSDK\VideoDecode\WMV1" 
+HKCR,"windows media\WMSDK\VideoDecode\WMV2" 
+HKCR,"windows media\WMSDK\VideoDecode\WMV3" 
+HKCR,"windows media\WMSDK\VideoDecode\WMVP" 
+HKCR,"windows media\WMSDK\VideoDecode\MP4S" 
+HKCR,"windows media\WMSDK\VideoDecode\M4S2" 
+
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "wma9dmod.dll" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "wms9dmod.dll" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "wmspdmod.dll" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "wmv9dmod.dll" 
+HKLM, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\drivers.desc", "mp4sdmod.dll" 
+
+HKCR,%KEY_DMO1%\73646976-0000-0010-8000-00aa00389b71\3334504d-0000-0010-8000-00aa00389b71
+HKCR,%KEY_DMO1%\73646976-0000-0010-8000-00aa00389b71\3334706d-0000-0010-8000-00aa00389b71
+HKCR,%KEY_DMO1%\73646976-0000-0010-8000-00aa00389b71\5334504d-0000-0010-8000-00aa00389b71
+HKCR,%KEY_DMO1%\73646976-0000-0010-8000-00aa00389b71\7334706d-0000-0010-8000-00aa00389b71
+
+HKCR,%KEY_DMO%\73646976-0000-0010-8000-00aa00389b71\Subtypes\3334504d-0000-0010-8000-00aa00389b71
+HKCR,%KEY_DMO%\73646976-0000-0010-8000-00aa00389b71\Subtypes\3334706d-0000-0010-8000-00aa00389b71
+HKCR,%KEY_DMO%\73646976-0000-0010-8000-00aa00389b71\Subtypes\5334504d-0000-0010-8000-00aa00389b71
+HKCR,%KEY_DMO%\73646976-0000-0010-8000-00aa00389b71\Subtypes\7334706d-0000-0010-8000-00aa00389b71
+
+
+[Reg.Codecs]
+HKCR, "Windows Media\%REGKEY_WMSDK%\AudioDecode",,,
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoDecode",,,
+
+HKCU, "Software\Microsoft\Windows Media\%REGKEY_WMSDK%",,,
+HKCU, "Software\Microsoft\Windows Media\%REGKEY_WMSDK%\General",,,
+HKCU, "Software\Microsoft\Windows Media\%REGKEY_WMSDK%\Local",,,
+HKCU, "Software\Microsoft\Windows Media\%REGKEY_WMSDK%\Remote",,,
+HKCU, "Software\Microsoft\Windows Media\%REGKEY_WMSDK%\AudioDecode",,,
+HKCU, "Software\Microsoft\Windows Media\%REGKEY_WMSDK%\VideoDecode",,,
+
+[Strings]
+KEY_NETSHOW =  "Software\Microsoft\NetShow\Player"
+REGKEY_WMSDK="WMSDK"
+KEY_DMO1 = "DirectShow\MediaObjects\82d353df-90bd-4382-8bc2-3f6192b76e34\InputTypes"
+KEY_DMO="DirectShow\MediaObjects\Categories\4a69b442-28be-4991-969c-b500adf5d8a8\InputTypes"
+ExceptionClassDesc = "Windows Media Files" 
+SourceFileDesc     = "Windows Media Files"
+
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;------------------------------------------
+Msft               = "Microsoft"
+PROD_VER=10 

@@ -1,0 +1,131 @@
+
+
+
+
+
+
+
+
+
+
+
+
+[Version]
+Signature="$Chicago$"
+AdvancedINF=2.5, "You need a newer version of Advpack.dll."
+
+[DefaultInstall] 
+
+
+
+
+
+CopyFiles   =Copy.Playlists
+
+
+AddReg=SetRegKeys
+
+CustomDestination=WMP.Destination 
+RequiredEngine=setupapi
+
+[DefaultInstall.NT]
+CustomDestination=WMP.Destination
+CopyFiles   =Copy.Playlists
+AddReg=SetRegKeys
+
+[WMP.Destination]
+49000,49001,49002=ProgramFilesDir,5
+49400,49401,49402=Win9xDocsDir,5
+49500,49501,49502=DocsDir,5
+49650,49651,49652=MyPlaylistsDirectory,5
+
+
+[DestinationDirs]
+
+
+
+Copy.Playlists=49650
+
+[ProgramFilesDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion","ProgramFilesDir","","%24%\%PROGRAMFILES%"
+
+[Win9xDocsDir]
+HKCU,"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Personal","","%24%\%MYDOCSDIR%"
+
+[DocsDir]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders","Common Documents","","%49401%"
+
+[MyPlaylistsDirectory]
+,,,,"%49500%\%MYMUSICSTR%\%STR_SAMPLEPLAYLISTS%"
+
+
+
+[SetRegKeys]
+
+
+
+
+HKLM,"%KEY_WMP%\Preferences", "MyPlayLists",,"%49650%"
+
+
+HKLM,"%KEY_WMP%\Preferences", "FirstTime",0x00010001,1
+
+HKLM,"%KEY_WMP%\Setup", "PlaylistsVersion",,"0.0.0.4"
+
+
+[SourceDisksNames]
+4669 = "Windows Media Playlist Install",,0
+
+[SourceDisksFiles]
+mymusic.inf=4669
+
+
+
+[Copy.Playlists]
+%Plylst1.wpl%,Plylst1.wpl 
+%Plylst10.wpl%,Plylst10.wpl 
+%Plylst11.wpl%,Plylst11.wpl 
+%Plylst12.wpl%,Plylst12.wpl 
+%Plylst13.wpl%,Plylst13.wpl 
+%Plylst14.wpl%,Plylst14.wpl 
+%Plylst15.wpl%,Plylst15.wpl 
+%Plylst2.wpl%,Plylst2.wpl 
+%Plylst3.wpl%,Plylst3.wpl 
+%Plylst4.wpl%,Plylst4.wpl 
+%Plylst5.wpl%,Plylst5.wpl 
+%Plylst6.wpl%,Plylst6.wpl 
+%Plylst7.wpl%,Plylst7.wpl 
+%Plylst8.wpl%,Plylst8.wpl 
+%Plylst9.wpl%,Plylst9.wpl 
+
+[Strings]
+KEY_WMP = "SOFTWARE\Microsoft\MediaPlayer"
+MP2_FOLDER = "Windows Media Player"
+
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+LANGUAGE="EN"
+
+STR_SAMPLEPLAYLISTS="Sample Playlists"
+
+
+MYMUSICSTR = "My Music"
+PROGRAMFILES = "Program Files"
+MYDOCSDIR="My Documents"
+
+PLYLST1.wpl="Favorites -- 4 and 5 star rated.wpl"
+PLYLST2.wpl="Favorites -- Have not heard recently.wpl"
+PLYLST3.wpl="Favorites -- Listen to late at night.wpl"
+PLYLST4.wpl="Favorites -- One Audio CD worth.wpl"
+PLYLST5.wpl="Favorites -- Listen to on Weekends.wpl"
+PLYLST6.wpl="Favorites -- Listen to on Weekdays.wpl"
+PLYLST7.wpl="Fresh tracks -- yet to be played.wpl"
+PLYLST8.wpl="Fresh tracks -- yet to be rated.wpl"
+PLYLST9.wpl="Fresh tracks.wpl"
+PLYLST10.wpl="High bitrate media in my library.wpl"
+PLYLST11.wpl="Low bitrate media in my library.wpl"
+PLYLST12.wpl="Favorites -- One Data CD-R worth.wpl"
+PLYLST13.wpl="Music tracks I have not rated.wpl"
+PLYLST14.wpl="Music tracks I dislike.wpl"
+PLYLST15.wpl="Music tracks with content protection.wpl"

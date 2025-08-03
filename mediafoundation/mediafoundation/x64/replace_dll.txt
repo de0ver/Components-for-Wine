@@ -1,0 +1,15 @@
+atmfd.dll
+colorcnv.dll
+mf.dll
+mfds.dll
+mferror.dll
+mfplat.dll
+mfplay.dll
+mfps.dll
+mfreadwrite.dll
+msmpeg2adec.dll
+msmpeg2vdec.dll
+sqmapi.dll
+tsmf.dll
+wmadmod.dll
+wmvdecod.dll

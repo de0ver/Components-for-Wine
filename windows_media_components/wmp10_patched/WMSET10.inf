@@ -1,0 +1,49 @@
+[Version]
+signature = "$Windows NT$"
+Class = %ExceptionClassDesc%
+ClassGUID = {F5776D81-AE53-4935-8E84-B0B283D8BCEF}
+Provider = %Msft%
+CatalogFile = wmset10.cat
+ComponentId = {3fdf25ee-e592-4495-8391-6e9c504dac2b} ; GUID assigned to MP setup comp
+DriverVer= 01/28/2005,10.0.0.3802 
+ 
+[DefaultInstall]
+RequiredEngine = Setupapi
+CopyFiles      = wm.player.copy
+CopyINF        = inf.copy
+
+[DefaultUninstall]
+RequiredEngine = Setupapi
+DelFiles      = wm.player.uninst,inf.copy
+
+[DestinationDirs]
+DefaultDestDir=11
+wm.player.copy=16422,%MP2_FOLDER%
+inf.copy=17
+wm.player.uninst=16422,%MP2_FOLDER%
+
+[SourceDisksNames]
+8233= %SourceFileDesc%,,0
+
+[SourceDisksFiles]
+setup_wm.exe = 8233
+WMSET%PROD_VER%.inf = 8233
+
+[wm.player.copy]
+setup_wm.exe,,,97
+
+[wm.player.uninst]
+setup_wm.exe,,,1
+
+[inf.copy]
+WMSET%PROD_VER%.inf
+
+[Strings]
+Msft               = "Microsoft"
+ExceptionClassDesc = "Windows Media Files" 
+SourceFileDesc     = "Windows Media Files"
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+MP2_FOLDER 	   = "Windows Media Player"
+PROD_VER=10 

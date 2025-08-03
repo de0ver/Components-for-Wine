@@ -1,0 +1,174 @@
+
+[Version]
+signature = "$Windows NT$"
+Class = %ExceptionClassDesc%
+ClassGUID = {F5776D81-AE53-4935-8E84-B0B283D8BCEF}
+Provider = %Msft%
+CatalogFile = wmfsdk10.cat
+ComponentId = {aac1d942-0b38-4e37-9e4e-5b96a9dd2170} ; GUID assigned to wmfsdk comp
+DriverVer= 01/28/2005,10.0.0.3802 
+ 
+[DefaultInstall]
+RequiredEngine = Setupapi
+CopyFiles      = wm.copy,wm.copy.cache
+CopyINF        = inf.copy
+Registerdlls   = regwmp.dlls
+AddReg         = Reg.Codecs,WMP.ARP
+DelReg         = DelReg.Uninst
+RunPostSetupCommands = RunPost
+
+[DefaultUninstall]
+RequiredEngine = Setupapi
+DelFiles       = wm.uninst,inf.copy,wm.copy.cache
+UnRegisterdlls   = regwmp.dlls
+DelReg         = WMP.ARP.Del
+AddReg         = DelReg.Uninst
+RunPostSetupCommands = RunPost
+Registerdlls   = regwmp.dlls
+
+[RegSection]
+Registerdlls   = regwmp.dlls
+
+[DestinationDirs]
+DefaultDestDir=11
+wm.copy=11
+wm.copy.uninst=11
+inf.copy=17
+Del.OldCodecs=11
+wm.copy.cache=11,Dllcache
+
+[SourceDisksNames]
+4659 = %SourceFileDesc%,,0
+
+[SourceDisksFiles]
+laprxy.dll=4659
+wmidx.dll=4659
+wmasf.dll=4659
+wmfsdk%PROD_VER%.inf=4659
+wmadmoe.dll=4659
+wmsdmoe2.dll=4659
+wmspdmoe.dll=4659
+wmvdmoe2.dll=4659
+WMVADVE.DLL=4659
+qasf.dll=4659
+logagent.exe=4659
+wmnetmgr.dll=4659
+wmvcore.dll=4659
+
+
+
+WMDRMNet.dll=4659
+WMDRMdev.dll=4659
+
+[wm.copy]
+wmasf.dll,,,97
+wmidx.dll,,,97
+laprxy.dll,,,97
+qasf.dll,,,97
+
+
+
+logagent.exe,,,97
+wmnetmgr.dll,,,97
+wmvcore.dll,,,97
+
+
+wmadmoe.dll,,,97
+wmsdmoe2.dll,,,97
+wmspdmoe.dll,,,97
+wmvdmoe2.dll,,,97
+WMVADVE.DLL,,,97
+WMDRMNet.dll,,,97
+WMDRMdev.dll,,,97
+
+[wm.copy.uninst]
+wmasf.dll,,,1
+wmidx.dll,,,1
+laprxy.dll,,,1
+qasf.dll,,,1
+wmadmoe.dll,,,1
+wmsdmoe2.dll,,,1
+wmspdmoe.dll,,,1
+wmvdmoe2.dll,,,1
+WMVADVE.DLL,,,1
+logagent.exe,,,1
+wmnetmgr.dll,,,1
+wmvcore.dll,,,1
+WMDRMNet.dll,,,1
+WMDRMdev.dll,,,1
+
+[inf.copy]
+wmfsdk%PROD_VER%.inf
+
+[regwmp.dlls]
+11,,laprxy.dll,1
+11,,wmadmoe.dll,1
+11,,wmsdmoe2.dll,1
+11,,wmspdmoe.dll,1
+11,,wmvdmoe2.dll,1
+11,,qasf.dll,1
+11,,WMVADVE.DLL,1
+11,,wmnetmgr.dll,1
+11,,wmvcore.dll,1
+11,,WMDRMNet.dll,1
+11,,WMDRMDev.dll,1
+
+[DelReg.Uninst]
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\playback_wmfsdk\Uninstall"
+
+[Reg.Codecs]
+HKCR, "Windows Media\%REGKEY_WMSDK%\AudioEncode", "10",,""
+HKCR, "Windows Media\%REGKEY_WMSDK%\AudioEncode", "304",,""
+HKCR, "Windows Media\%REGKEY_WMSDK%\AudioEncode", "353",,""
+HKCR, "Windows Media\%REGKEY_WMSDK%\AudioEncode", "354",,""
+HKCR, "Windows Media\%REGKEY_WMSDK%\AudioEncode", "355",,""
+
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "MSS1",,""
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "MSS2",,""
+
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "MP4S",,""
+
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "WMV1",,""
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "WMV2",,""
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "WMV3",,""
+
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "WMVP",,""
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "WMVA",,""
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "WMVB",,""
+
+HKCR, "Windows Media\%REGKEY_WMSDK%\VideoEncode", "WVP2",,""
+
+[WMP.ARP]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\Windows Media Format Runtime","DisplayName",,"%ARP_NAME%"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\Windows Media Format Runtime","UninstallString",,"""%16422%\%MP2_FOLDER%\wmsetsdk.exe"" /UninstallAll"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\Windows Media Format Runtime", "DisplayIcon",,%16422%\%MP2_FOLDER%\wmplayer.exe
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\Windows Media Format Runtime", "ParentKeyName",,"OperatingSystem"
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\Windows Media Format Runtime", "ParentDisplayName",,"Windows Updates"
+
+
+[WMP.ARP.Del]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Uninstall\Windows Media Format Runtime"
+
+[RunPost]
+"""%11%\logagent.exe""" /RegServer
+
+[Strings]
+KEY_NETSHOW =  "Software\Microsoft\NetShow\Player"
+REGKEY_WMSDK="WMSDK"
+KEY_DMO1 = "DirectShow\MediaObjects\82d353df-90bd-4382-8bc2-3f6192b76e34\InputTypes"
+KEY_DMO="DirectShow\MediaObjects\Categories\4a69b442-28be-4991-969c-b500adf5d8a8\InputTypes"
+ExceptionClassDesc = "Windows Media Files" 
+SourceFileDesc     = "Windows Media Files"
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+Msft               = "Microsoft"
+MP2_FOLDER         = "Windows Media Player"
+
+
+
+
+ARP_NAME = "Windows Media Format Runtime"
+
+
+PROD_VER=10 

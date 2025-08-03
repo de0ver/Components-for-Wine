@@ -1,0 +1,431 @@
+ 
+<updatedb baseURL="http://autoupdate.smdisp.net/update/" 
+
+    Version="9.00.00.2980"
+OS="4.10.1998-" 
+rev="0" 
+InstallName="Windows Media Player 9 Series"
+> 
+<Component 
+    Type = "system" 
+    Subtype = "dll" 
+    Name = "IExpress" 
+    DisplayName = "Advanced INF Support" 
+    Description = "Windows setup files."  
+    Lang="ENU"   
+    OS="-4.10.2222" 
+    OS_NT = "Skip" 
+    InstOrder = "2" 
+    Priority = "Required"   
+><Package 
+    InstallType = "inf" 
+    InstallFile = "iexpress.inf" 
+    sourceURL="iexpress.cab" 
+
+    PackageSize="56512"
+    InstalledSize="99708"
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    TypeData = "%11%\advpack.dll" 
+
+    Version="5.50.4134.600"
+    ComponentName = "IExpress" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "DRM" 
+    Subtype = "client" 
+    Name = "DRM" 
+    DisplayName = "Windows Media Rights Management" 
+    Description = "Use Microsoft Windows Media Rights Manager to protect and playback your licensed digital media (such as songs and videos)." 
+    Lang="ENU"   
+    OS="4.10.2222-"  
+    InstOrder = "30" 
+    Priority = "Required"   
+><Package 
+    InstallType = "extinf" 
+    InstallFile = "drm.inf" 
+    sourceURL = "drm.cab" 
+
+    PackageSize="805919"
+    InstalledSize="1783262"
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\drmclien.dll" 
+    ComponentName = "DRM" 
+
+    Version="9.0.0.2980"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\drmv2clt.dll" 
+    ComponentName = "DRM" 
+
+    Version="9.0.0.2980"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\drmstor.dll" 
+    ComponentName = "DRM" 
+
+    Version="9.0.0.2980"
+></Dependency 
+><Dependency 
+    Type = "Registry" 
+    Reason = "CriticalTo" 
+    Typedata = "HKLM,Software\Microsoft\Multimedia\Components\DRM\References" 
+    ComponentName = "External applications" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "sdk" 
+    Name = "WMFSDK" 
+    DisplayName = "Windows Media Format Runtime" 
+    Description="Windows Media Format Runtime provides efficient playback of Windows Media files." 
+    Lang="ENU"   
+    OS="4.10.2222-" 
+    InstOrder = "40" 
+    Priority = "Required"   
+><Package 
+    InstallType = "extinf" 
+    InstallFile = "WMFSDK.inf" 
+    sourceURL = "WMFSDK.cab" 
+
+    PackageSize="4690519"
+    InstalledSize="10848683"
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmnetmgr.dll" 
+
+    Version="9.0.0.2980"
+    ComponentName = "WMFSDK" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\logagent.exe" 
+    ComponentName = "WMFSDK" 
+
+    Version="9.0.0.2980"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmspdmod.dll" 
+
+    Version="9.0.0.2980"
+    ComponentName = "WMFSDK" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmadmod.dll" 
+
+    Version="9.0.0.2980"
+    ComponentName = "WMFSDK" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "sdk" 
+    Name = "wmdm" 
+    DisplayName = "Windows Media Device Manager" 
+    Description="Use Microsoft Windows Media Device Manager to interface with portable devices and copy files to them." 
+    Lang="ENU"   
+    OS="4.10.2222-" 
+    InstOrder = "45" 
+    Priority = "Required"   
+><Package 
+    InstallType = "extinf" 
+    InstallFile = "wmdm.inf" 
+    sourceURL = "wmdm.cab" 
+
+    PackageSize="484446"
+    InstalledSize="1095684"
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\mswmdm.dll" 
+
+    Version="9.0.1.56"
+    ComponentName = "WMDM" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    OS = "Skip" 
+    OS_NT = "4.0-" 
+    Typedata = "%11%\mspmsnsv.dll" 
+
+    Version="9.0.1.56"
+    ComponentName = "WMDM" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\msscp.dll" 
+
+    Version="9.0.0.2980"
+    ComponentName = "WMDM" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "wmp" 
+    Name = "WMP" 
+    DisplayName = "Windows Media Player" 
+    Description="Use Microsoft Windows Media Player to stream audio or video files, whether they are stored locally or accessed by modem or network." 
+    Lang="ENU"   
+    OS="4.10.2222-" 
+    InstOrder = "75" 
+    Priority = "Required"   
+><Package 
+    InstallType = "advinf" 
+    InstallFile = "wmp.inf" 
+    sourceURL = "wmp.cab" 
+
+    PackageSize="5288191"
+    InstalledSize="11482562"
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmp.dll" 
+    ComponentName = "WMP" 
+
+    Version="9.0.0.2980"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%11%\wmploc.dll" 
+    ComponentName = "WMP" 
+
+    Version="9.0.0.2980"
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%17%\unregmp2.exe" 
+
+    Version="9.0.0.2980"
+    ComponentName = "WMP" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "CriticalTo" 
+    Typedata = "%11%\kernel32.dll" 
+    ComponentName = "WinMe or newer" 
+    Version_Win9x = "4.90.0.0" 
+    Version_NT = "5.1.0.0" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\wmplayer.exe" 
+
+    Version="9.0.0.2980"
+    ComponentName = "WMP" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "skins" 
+    Name = "skins" 
+    DisplayName = "Windows Media Player Skins" 
+    Description="Windows Media Player skins customize the appearance of Windows Media Player.  You can select from a variety of skins in different shapes, sizes, and styles." 
+    Lang="ENU"   
+    OS="4.10.2222-" 
+    InstOrder = "90" 
+    Priority = "Recommended"   
+><Package 
+    InstallType = "advinf" 
+    InstallFile = "skins.inf" 
+    sourceURL="skins.cab" 
+
+    PackageSize="1497895"
+    InstalledSize="3141262"
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\Skins\9SeriesDefault.wmz" 
+
+    Version="0.2002.12.10"
+    ComponentName = "defskin" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\Skins\9SeriesDefault_.wmz" 
+
+    Version="0.2002.12.10"
+    ComponentName = "defskin" 
+    OS = "skip" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\Skins\Compact.wmz" 
+
+    Version="0.2002.12.10"
+    ComponentName = "defskin" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\Skins\QuickSilver.wmz" 
+
+    Version="0.2002.12.10"
+    ComponentName = "defskin" 
+    OS = "5.1.0.2600-" 
+></Dependency 
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\Skins\Revert.wmz" 
+
+    Version="0.2002.12.10"
+    ComponentName = "defskin" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type="Codec" 
+    SubType="AUDIO" 
+    Name="fhg" 
+    DisplayName="Fraunhofer IIS MPEG Layer-3 Codec"  
+    Lang="ALL"   
+    OS="4.10.2222-" 
+    InstOrder = "95" 
+    Priority = "REQUIRED" 
+><Package 
+     InstallType="advinf" 
+     InstallFile="fhg.inf"  
+     sourceURL="fhg.cab"   
+
+    PackageSize="151366"
+    InstalledSize="293000"
+><Dependency 
+     Type="File" 
+     Reason="Definition" 
+     TypeData="%11%\l3codeca.acm" 
+     ComponentName="fhg" 
+
+    Version="1.9.0.305"
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "cdburn" 
+    Subtype = "adaptec" 
+    Name = "roxio plugin" 
+    DisplayName = "Roxio CD Burning" 
+    Description="Roxio CD Burning allows you to create your own CDs from content within the player, which can then be played in a standard CD player." 
+    Lang="ENU"   
+    InstOrder = "99" 
+    OS="4.10.2222-" 
+    OS_NT = "-5.0.2600"  
+><Package 
+    InstallType = "advinf" 
+    InstallFile = "roxio.inf" 
+    sourceURL = "roxio.cab" 
+
+    PackageSize="3347006"
+    InstalledSize="4057754"
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\Roxio\wmburn.exe" 
+    ComponentName= "adaptec" 
+
+    Version="2.0.0.44"
+></Dependency 
+><Dependency 
+    OS_Win9x = "Skip" 
+    Type = "Registry" 
+    Reason = "Blocking" 
+    Typedata = "R::HKLM,Software\Microsoft\Windows\CurrentVersion\App Paths\creatr32.exe" 
+    Version = "0.1-4.2.0.284" 
+    ComponentName = "Adaptec EZ CD Creator" 
+></Dependency 
+><Dependency 
+    Type = "Registry" 
+    Reason = "Blocking" 
+    Typedata = "R::HKLM,Software\Microsoft\MediaPlayer\Setup,AdaptecBlock" 
+    Version = "1-" 
+    ComponentName = "Adaptec EZ CD Creator" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "playback" 
+    Subtype = "Playlist" 
+    Name = "DefaultPlaylist" 
+    DisplayName = "Windows Media Default Playlist" 
+    Description="Windows Media Default Playlist" 
+    Lang="ENU"   
+    OS="4.10.2222-" 
+    InstOrder = "70" 
+><Package 
+    InstallType = "extinf" 
+    InstallFile = "mymusic.inf" 
+    sourceURL = "mymusic.cab" 
+
+    PackageSize="9243"
+    InstalledSize="2937"
+><Dependency 
+    Type = "Registry" 
+    Reason = "Definition" 
+    Typedata = "R::HKLM,Software\Microsoft\Mediaplayer\Setup,PlaylistsVersion" 
+    Version = "0.0.0.4" 
+    ComponentName = "MYMUSIC" 
+></Dependency 
+></Package 
+></Component 
+> 
+<Component 
+    Type = "setup" 
+    Name = "WMPsetup" 
+    DisplayName = "Windows Media Setup" 
+    Description="Windows Media Setup provides AutoUpdate, install, and uninstall capabilities for Windows Media Player." 
+    Lang="ENU"   
+    OS="4.10.2222-" 
+    InstOrder = "80" 
+    Priority = "Required"   
+><Package 
+    InstallType = "advinf" 
+    InstallFile = "setup_wm.inf" 
+    sourceURL = "setup_wm.cab" 
+
+    PackageSize="265761"
+    InstalledSize="774417"
+><Dependency 
+    Type = "File" 
+    Reason = "Definition" 
+    Typedata = "%30800%\setup_wm.exe" 
+
+    Version="9.0.0.2980"
+    ComponentName = "WMPsetup" 
+></Dependency 
+></Package 
+></Component 
+></updatedb  
+> 

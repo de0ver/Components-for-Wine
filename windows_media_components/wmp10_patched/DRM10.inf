@@ -1,0 +1,88 @@
+[Version]
+signature = "$Windows NT$"
+Class = %ExceptionClassDesc%
+ClassGUID = {F5776D81-AE53-4935-8E84-B0B283D8BCEF}
+Provider = %Msft%
+CatalogFile = drm10.cat
+ComponentId = {c5b8fbe9-645e-4484-a7aa-e8da9a70dd77} ; GUID assigned to drmv2
+DriverVer= 01/28/2005,10.0.0.3802 
+ 
+[DefaultInstall]
+RequiredEngine		= Setupapi
+CopyFiles 		= DRM.copy
+Registerdlls    	= regwmp.dlls
+CopyINF                 = inf.copy
+DelReg                  = DelReg.Uninst
+RunPreSetupCommands = PreSetupCommandsSection
+
+[DefaultUninstall]
+RequiredEngine		= Setupapi
+DelFiles 		= DRM.uninst,inf.copy
+UnRegisterdlls    	= regwmp.dlls
+AddReg                  = DelReg.Uninst
+Registerdlls    	= regwmp.dlls
+
+[RegSection]
+Registerdlls   = regwmp.dlls
+
+[DestinationDirs]
+DRM.copy=11
+inf.copy=17
+DRMCopy.Core=16422,%MP2_FOLDER%
+DRM.uninst=11
+DRMCopy.uninst=16422,%MP2_FOLDER%
+
+
+[SourceDisksNames]
+3878= %SourceFileDesc%,,0
+
+[SourceDisksFiles]
+msnetobj.dll=3878
+blackbox.dll=3878
+drmv2clt.dll=3878
+drmclien.dll=3878
+drmstor.dll=3878
+
+drm%PROD_VER%.inf=3878
+
+[DRM.copy]
+drmclien.dll,,,97
+drmstor.dll,,,97
+drmv2clt.dll,,,97
+blackbox.dll,,,97
+msnetobj.dll,,,97
+
+[DRM.uninst]
+drmclien.dll,,,1
+drmstor.dll,,,1
+drmv2clt.dll,,,1
+blackbox.dll,,,1
+msnetobj.dll,,,1
+
+
+[inf.copy]
+drm%PROD_VER%.inf
+
+[DelReg.Uninst]
+HKCR, "Software\Microsoft\Multimedia\Components\Installed\DRM_DRM\Uninstall"
+
+
+[regwmp.dlls]	
+11,,drmstor.dll,1
+11,,drmclien.dll,1
+11,,drmv2clt.dll,1
+11,,blackbox.dll,1
+11,,msnetobj.dll,1
+
+[PreSetupCommandsSection]
+drmupgds.exe
+
+[Strings]
+Msft               = "Microsoft"
+ExceptionClassDesc = "Windows Media Files" 
+SourceFileDesc     = "Windows Media Files"
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+MP2_FOLDER = "Windows Media Player"
+PROD_VER=10 

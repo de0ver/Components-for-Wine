@@ -1,0 +1,138 @@
+[Version]
+signature = "$Windows NT$"
+Class = %ExceptionClassDesc%
+ClassGUID = {F5776D81-AE53-4935-8E84-B0B283D8BCEF}
+Provider = %Msft%
+CatalogFile = wpd10.cat
+ComponentId = {981fb688-e76b-4246-987b-92083185b90a} ; GUID assigned to WPD comp
+DriverVer= 01/28/2005,10.0.0.3802 
+ 
+[DefaultInstall] 
+RequiredEngine=setupapi
+CopyFiles    = WPD.System, WPD.Drv, CopyINF
+Registerdlls = WMWPD.Register
+AddReg       = Reg.WPD, Reg.UMWDF, Reg.AddHandler
+CreateServices     = CreateServiceSection
+DELETESERVICES     = DeleteServiceSection
+
+[DefaultUninstall]
+RequiredEngine = setupapi
+DelFiles       = WPD.System.uninst,WPD.Drv.uninst, CopyINF
+UnRegisterdlls = WMWPD.Register
+DelReg         = Reg.WPD, Reg.UMWDF
+DELETESERVICES     = DeleteServiceSection
+
+[DestinationDirs]
+WPD.System=11
+WPD.Drv=12
+CopyINF=17
+WPD.System.uninst=11
+WPD.Drv.uninst=11
+
+[RegSection]
+Registerdlls = WMWPD.Register
+
+[SourceDisksNames]
+4699 = "Windows Media Portable Devices Support Install",,0
+
+[SourceDisksFiles]
+uwdf.exe = 4699
+wdfapi.dll = 4699
+wdfmgr.exe = 4699
+wpd_ci.dll = 4699
+wpdconns.dll = 4699
+wpdmtp.inf = 4699
+wpdmtp.dll = 4699
+wpdmtpdr.dll = 4699
+wpdmtpus.dll = 4699
+wpdsp.dll = 4699
+wpdtrace.dll = 4699
+wpdusb.sys = 4699
+wpd%PROD_VER%.inf = 4699
+
+
+[WPD.System]
+uwdf.exe,,,97
+wdfapi.dll,,,97
+wdfmgr.exe,,,97
+wpd_ci.dll,,,97
+wpdconns.dll,,,97
+wpdmtp.dll,,,97
+wpdmtpdr.dll,,,97
+wpdmtpus.dll,,,97
+wpdsp.dll,,,97
+wpdtrace.dll,,,97
+
+[WPD.System.uninst]
+uwdf.exe,,,1
+wdfapi.dll,,,1
+wdfmgr.exe,,,1
+wpd_ci.dll,,,1
+wpdconns.dll,,,1
+wpdmtp.dll,,,1
+wpdmtpdr.dll,,,1
+wpdmtpus.dll,,,1
+wpdsp.dll,,,1
+wpdtrace.dll,,,1
+
+[WMWPD.Register]
+11,,wpdconns.dll,1
+11,,wpdsp.dll,1
+11,,WpdMtp.dll,1
+11,,WpdMtpUS.dll,1
+
+[WPD.Drv]
+wpdusb.sys,,,97
+
+[WPD.Drv.uninst]
+wpdusb.sys,,,1
+
+[CopyINF]
+wpd%PROD_VER%.inf
+wpdmtp.inf
+
+[Reg.UMWDF]
+HKLM,"Software\Microsoft\Windows NT\CurrentVersion\Wdf",,,
+
+[Reg.UMWDF.security]
+"D:P(A;OICI;GA;;;SY)(A;OICI;GA;;;BA)(A;OICI;GR;;;LS)"
+
+[Reg.WPD]
+HKLM,"SYSTEM\CurrentControlSet\Services\UMWdf","Description",0x00000000,"%UWDF_DESCRIPTION%"
+HKLM,"SYSTEM\CurrentControlSet\Services\UMWdf","DisplayName",0x00000000,"%UWDF_DISPLAYNAME%"
+HKLM,"SYSTEM\CurrentControlSet\Services\UMWdf","DependOnService",0x00010000,"RpcSs"
+HKLM,"SYSTEM\CurrentControlSet\Services\UMWdf","ErrorControl",0x00010001,1
+HKLM,"SYSTEM\CurrentControlSet\Services\UMWdf","ImagePath",0x00020000,"%11%\wdfmgr.exe"
+HKLM,"SYSTEM\CurrentControlSet\Services\UMWdf","ObjectName",0x00000000,"NT AUTHORITY\LocalService"
+HKLM,"SYSTEM\CurrentControlSet\Services\UMWdf","Start",0x00010001,3
+HKLM,"SYSTEM\CurrentControlSet\Services\UMWdf","Type",0x00010001,16
+
+HKLM,SYSTEM\CurrentControlSet\Control\Class\{EEC5AD98-8080-425f-922A-DABF3DE3F69A},,,%WpdClassName%
+HKLM,SYSTEM\CurrentControlSet\Control\Class\{EEC5AD98-8080-425f-922A-DABF3DE3F69A},Icon,,100
+HKLM,SYSTEM\CurrentControlSet\Control\Class\{EEC5AD98-8080-425f-922A-DABF3DE3F69A},Installer32,,"wpd_ci.dll,WpdClassInstaller"
+HKLM,SYSTEM\CurrentControlSet\Control\Class\{EEC5AD98-8080-425f-922A-DABF3DE3F69A},Class,,"WPD"
+
+HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\MTPMediaPlayerArrival,"MSWMDMHandler",,""
+
+[DeleteServiceSection]
+"UMWdf"
+
+[CreateServiceSection]
+"UMWdf","Windows User Mode Driver Framework", %11%\wdfmgr.exe, 0x10,0x02, "RpcSs"
+
+[HelperUtility.Install]
+"%11%\rundll32.exe %11%\wpd_ci.dll,DoCmd remove rescan"
+
+[Strings]
+PACKAGE_NAME="WPD"
+ExceptionClassDesc = "Windows Media Files" 
+SourceFileDesc     = "Windows Media Files"
+;;;;;;;--------------------------------------------
+;-- Only localize strings below this line
+;;;;;;--------------------------------------------
+LANGUAGE="EN"
+;Error Messages
+UWDF_DISPLAYNAME="Windows User Mode Driver Framework"
+UWDF_DESCRIPTION="Enables Windows user mode drivers."
+WpdClassName="Windows Portable Devices"
+PROD_VER=10 
